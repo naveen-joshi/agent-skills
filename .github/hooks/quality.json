@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "run-tests-before-stop": {
+      "event": "Stop",
+      "steps": [
+        {
+          "command": "npx ng test --watch=false --browsers=ChromeHeadless --no-progress 2>&1 | tail -5",
+          "condition": "test -f angular.json"
+        }
+      ]
+    }
+  }
+}

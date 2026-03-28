@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "inject-memory-on-start": {
+      "event": "SessionStart",
+      "steps": [
+        {
+          "command": "cat .github/ui-wizard/memory.md 2>/dev/null || echo 'No memory file found — new project detected.'",
+          "injectResult": true
+        }
+      ]
+    },
+    "remind-memory-update": {
+      "event": "Stop",
+      "steps": [
+        {
+          "command": "echo 'REMINDER: Update .github/ui-wizard/memory.md with any new components, decisions, or gotchas from this session.'",
+          "injectResult": true
+        }
+      ]
+    }
+  }
+}

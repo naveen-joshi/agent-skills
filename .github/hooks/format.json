@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "auto-format-on-edit": {
+      "event": "PostToolUse",
+      "filter": {
+        "toolNames": ["insert_edit_into_file", "replace_string_in_file", "create_file"]
+      },
+      "steps": [
+        {
+          "command": "npx prettier --write ${filePath}",
+          "condition": "test -f node_modules/.bin/prettier"
+        }
+      ]
+    },
+    "auto-lint-on-edit": {
+      "event": "PostToolUse",
+      "filter": {
+        "toolNames": ["insert_edit_into_file", "replace_string_in_file", "create_file"]
+      },
+      "steps": [
+        {
+          "command": "npx eslint --fix ${filePath}",
+          "condition": "test -f node_modules/.bin/eslint"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { __COMPONENT_NAME__ } from './__COMPONENT_NAME__';
+
+describe('__COMPONENT_NAME__', () => {
+  let fixture: ComponentFixture<__COMPONENT_NAME__>;
+  let component: __COMPONENT_NAME__;
+  let hostElement: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [__COMPONENT_NAME__],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(__COMPONENT_NAME__);
+    component = fixture.componentInstance;
+    hostElement = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render host element', () => {
+    expect(hostElement).toBeTruthy();
+  });
+
+  // TODO: Add variant-specific tests
+  // TODO: Add interaction tests
+  // TODO: Add accessibility tests
+  // TODO: Add edge case tests (empty state, long content, etc.)
+});

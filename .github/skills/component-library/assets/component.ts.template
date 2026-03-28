@@ -1,0 +1,23 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-__COMPONENT_NAME__',
+  standalone: true,
+  template: `
+    <div [class]="['root', className()].filter(Boolean).join(' ')">
+      <ng-content />
+    </div>
+  `,
+  styles: [
+    `
+      .root {
+        display: block;
+      }
+    `,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class __COMPONENT_NAME__ {
+  /** Additional CSS class for style overrides */
+  readonly className = input<string>('');
+}
